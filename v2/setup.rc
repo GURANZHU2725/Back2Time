@@ -1,0 +1,31 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "b2t-version.h"
+1 RT_MANIFEST "build/obj/setup.manifest"
+101 RCDATA "build/obj/plugin.lzms"
+102 RCDATA "build/obj/legacy.lzms"
+103 ICON "v2/Back2Time.ico"
+
+1 VERSIONINFO
+ FILEVERSION BT_VERSION_PARTS
+ PRODUCTVERSION BT_VERSION_PARTS
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Back2Time"
+            VALUE "FileDescription", "Back2Time 自动录屏 · 安装或卸载"
+            VALUE "FileVersion", BT_VERSION_TEXT
+            VALUE "InternalName", "Back2Time-Setup"
+            VALUE "OriginalFilename", BT_INSTALLER_NAME
+            VALUE "ProductName", "Back2Time"
+            VALUE "ProductVersion", BT_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

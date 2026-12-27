@@ -1,0 +1,60 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+IDD_SETTINGS DIALOGEX 0, 0, 324, 264
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Back2Time  ·  自动录屏"
+FONT 10, "Microsoft YaHei UI", 400, 0, 134
+BEGIN
+    AUTOCHECKBOX "启用自动录屏", IDC_ENABLE, 14, 12, 90, 13
+    LTEXT "录制 OBS 当前场景，不会切换捕获源。", -1, 107, 13, 205, 13, SS_RIGHT
+
+    GROUPBOX "触发条件", -1, 12, 33, 300, 133
+    COMBOBOX IDC_PICK, 23, 49, 228, 136, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "刷新", IDC_REFRESH, 257, 48, 44, 16
+    LTEXT "进程名", -1, 23, 75, 43, 12
+    EDITTEXT IDC_EXE, 70, 72, 181, 16, ES_AUTOHSCROLL
+    PUSHBUTTON "清空", IDC_CLEAR_EXE, 257, 72, 44, 16
+    LTEXT "标题包含", -1, 23, 96, 46, 12
+    EDITTEXT IDC_TITLE, 70, 93, 181, 16, ES_AUTOHSCROLL
+    PUSHBUTTON "清空", IDC_CLEAR_TITLE, 257, 93, 44, 16
+    LTEXT "任选一项填写。两项都填时，须同时匹配同一个窗口。", -1, 23, 115, 280, 12
+    AUTOCHECKBOX "仅在目标窗口位于前台时匹配", IDC_FOREGROUND, 23, 129, 250, 12
+    PUSHBUTTON "检查匹配", IDC_CHECK, 23, 144, 57, 16
+    LTEXT "检查只验证条件，不会启动录制。", IDC_RESULT, 88, 147, 215, 12, SS_NOPREFIX
+
+    GROUPBOX "停止录制", -1, 12, 173, 300, 52
+    AUTOCHECKBOX "目标不再匹配", IDC_AUTOSTOP, 23, 189, 78, 13
+    EDITTEXT IDC_SECONDS, 103, 187, 31, 16, ES_NUMBER | ES_CENTER
+    LTEXT "秒后，停止由插件启动的录制", -1, 141, 190, 159, 12
+    LTEXT "关闭此选项时，请在 OBS 里手动停止录制。", IDC_NOTE, 23, 208, 280, 12
+
+    DEFPUSHBUTTON "保存", IDOK, 190, 235, 58, 18
+    PUSHBUTTON "取消", IDCANCEL, 254, 235, 58, 18
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Back2Time"
+            VALUE "FileDescription", "Back2Time 自动录屏 · OBS Studio"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "back2time"
+            VALUE "OriginalFilename", "back2time.dll"
+            VALUE "ProductName", "Back2Time"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

@@ -1,0 +1,32 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "b2t-version.h"
+214 RCDATA "v2/releases.json"
+103 ICON "v2/Back2Time.ico"
+210 RCDATA "v2/sounds/press.ulaw"
+211 RCDATA "v2/sounds/select.ulaw"
+212 RCDATA "v2/sounds/off.ulaw"
+213 RCDATA "v2/sounds/error.ulaw"
+1 VERSIONINFO
+ FILEVERSION BT_VERSION_PARTS
+ PRODUCTVERSION BT_VERSION_PARTS
+ FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Back2Time"
+            VALUE "FileDescription", "Back2Time 自动录屏 · OBS Studio"
+            VALUE "FileVersion", BT_VERSION_TEXT
+            VALUE "InternalName", "back2time"
+            VALUE "OriginalFilename", "back2time.dll"
+            VALUE "ProductName", "Back2Time"
+            VALUE "ProductVersion", BT_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

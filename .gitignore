@@ -1,0 +1,34 @@
+/build/
+/dist/
+/.sound-source/
+
+# Local OBS settings, credentials and diagnostics
+settings.json
+appearance.json
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+*.dmp
+
+# Keep test recordings out of Git. The demos in docs are intentional.
+/recordings/
+*.mkv
+*.mov
+*.mp4
+!docs/**/*.mp4
+
+# Local tool output
+*.dll
+*.exe
+*.pdb
+*.obj
+*.zip
+__pycache__/
+.venv/
+.vs/
+Thumbs.db

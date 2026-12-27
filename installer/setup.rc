@@ -1,0 +1,28 @@
+#pragma code_page(65001)
+#include <windows.h>
+1 RT_MANIFEST "installer/setup.manifest"
+101 RCDATA "dist/back2time.dll"
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Back2Time"
+            VALUE "FileDescription", "Back2Time 自动录屏 · 安装或卸载"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "Back2Time-Setup"
+            VALUE "OriginalFilename", "Back2Time-1.0.0-Setup-x64.exe"
+            VALUE "ProductName", "Back2Time"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

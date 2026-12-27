@@ -1,0 +1,98 @@
+#pragma once
+#include <cstdint>
+#include <cstddef>
+extern "C" {
+#include "../src/obs_api.h"
+struct obs_output; struct obs_encoder; struct config_data;
+using Config = config_data;
+using Encoder = obs_encoder;
+using Output = obs_output;
+IMPORT void *obs_frontend_get_main_window();
+IMPORT void *obs_frontend_add_tools_menu_qaction(const char *);
+IMPORT Config *obs_frontend_get_profile_config();
+IMPORT Config *obs_frontend_get_user_config();
+IMPORT Output *obs_frontend_get_recording_output();
+IMPORT bool obs_frontend_streaming_active();
+IMPORT bool obs_frontend_replay_buffer_active();
+IMPORT bool obs_frontend_virtualcam_active();
+IMPORT void obs_frontend_reset_video();
+IMPORT char *obs_frontend_get_last_recording();
+IMPORT float obs_get_video_sdr_white_level();
+IMPORT float obs_get_video_hdr_nominal_peak_level();
+IMPORT void obs_set_video_levels(float,float);
+IMPORT void obs_enter_graphics();
+IMPORT void obs_leave_graphics();
+struct obs_source;
+using Source=obs_source;
+IMPORT void obs_enum_sources(bool (*)(void*,Source*),void*);
+IMPORT Source *obs_source_get_ref(Source*);
+IMPORT void obs_source_release(Source*);
+IMPORT uint32_t obs_source_get_output_flags(const Source*);
+IMPORT bool obs_source_active(const Source*);
+IMPORT const char *obs_source_get_unversioned_id(const Source*);
+IMPORT int obs_source_get_color_space(Source*,size_t,const int*);
+IMPORT obs_data_t *obs_source_get_settings(const Source*);
+IMPORT void obs_source_enum_filters(Source*,void (*)(Source*,Source*,void*),void*);
+IMPORT bool obs_source_enabled(const Source*);
+IMPORT const char *obs_encoder_get_codec(const Encoder*);
+IMPORT uint32_t obs_encoder_get_frame_rate_divisor(const Encoder*);
+IMPORT void obs_frontend_remove_event_callback(void (*)(obs_frontend_event,void*),void*);
+IMPORT const char *config_get_string(Config *,const char*,const char*);
+IMPORT uint64_t config_get_uint(Config *,const char*,const char*);
+IMPORT bool config_get_bool(Config *,const char*,const char*);
+IMPORT bool config_has_user_value(Config *,const char*,const char*);
+IMPORT void config_set_string(Config *,const char*,const char*,const char*);
+IMPORT bool config_remove_value(Config *,const char*,const char*);
+IMPORT void *obs_get_video();
+IMPORT void *obs_get_audio();
+IMPORT bool obs_video_active();
+// libobs/obs.h obs_video_info, OBS 32.0.2, Windows x64. Keep tail space for ABI additions.
+struct VideoInfo {
+    const char *module; uint32_t num,den,width,height,outW,outH;
+    int format;uint32_t adapter;bool gpuConversion;int space,range,scale;uint32_t rest[48];
+};
+static_assert(offsetof(VideoInfo,space)==44);
+IMPORT bool obs_get_video_info(VideoInfo*);
+IMPORT bool obs_output_start(Output *);
+IMPORT bool obs_output_active(Output *);
+IMPORT void obs_output_release(Output *);
+IMPORT const char *obs_output_get_id(Output *);
+IMPORT const char *obs_output_get_last_error(Output *);
+IMPORT obs_data_t *obs_output_get_settings(Output *);
+IMPORT void obs_output_update(Output *,obs_data_t*);
+IMPORT Encoder *obs_output_get_video_encoder(Output *);
+IMPORT Encoder *obs_output_get_audio_encoder(Output *, size_t);
+IMPORT void obs_output_set_video_encoder(Output *,Encoder *);
+IMPORT void obs_output_set_audio_encoder(Output *,Encoder *,size_t);
+IMPORT Encoder *obs_video_encoder_create(const char*,const char*,obs_data_t*,obs_data_t*);
+IMPORT Encoder *obs_audio_encoder_create(const char*,const char*,obs_data_t*,size_t,obs_data_t*);
+IMPORT Encoder *obs_get_encoder_by_name(const char *);
+IMPORT Encoder *obs_encoder_get_ref(Encoder *);
+IMPORT const char *obs_encoder_get_id(Encoder *);
+IMPORT void obs_encoder_release(Encoder *);
+IMPORT void obs_encoder_set_video(Encoder *,void*);
+IMPORT void obs_encoder_set_audio(Encoder *,void*);
+IMPORT bool obs_encoder_set_frame_rate_divisor(Encoder*,uint32_t);
+IMPORT obs_data_t *obs_encoder_get_settings(Encoder *);
+IMPORT void obs_data_apply(obs_data_t*,obs_data_t*);
+IMPORT void obs_data_clear(obs_data_t*);
+struct CallData {uint8_t *stack;size_t size,capacity;bool fixed;};
+struct SignalHandler;
+struct ProcHandler;
+using SignalProc=void (*)(void*,CallData*);
+IMPORT Output *obs_output_create(const char*,const char*,obs_data_t*,obs_data_t*);
+IMPORT void obs_output_stop(Output*);
+IMPORT void obs_output_force_stop(Output*);
+IMPORT void obs_output_end_data_capture(Output*);
+IMPORT bool obs_encoder_paused(const Encoder*);
+IMPORT int obs_output_get_total_frames(const Output*);
+IMPORT uint64_t obs_output_get_total_bytes(const Output*);
+IMPORT bool obs_data_has_user_value(obs_data_t*,const char*);
+IMPORT ProcHandler *obs_output_get_proc_handler(const Output*);
+IMPORT SignalHandler *obs_output_get_signal_handler(const Output*);
+IMPORT void signal_handler_connect(SignalHandler*,const char*,SignalProc,void*);
+IMPORT void signal_handler_disconnect(SignalHandler*,const char*,SignalProc,void*);
+IMPORT bool proc_handler_call(ProcHandler*,const char*,CallData*);
+IMPORT bool calldata_get_data(const CallData*,const char*,void*,size_t);
+IMPORT bool calldata_get_string(const CallData*,const char*,const char**);
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# version.rc embeds this file byte for byte. Changing line endings changes the DLL.
+/v2/releases.json -text whitespace=cr-at-eol
+
+*.ulaw binary
+*.ico binary
+*.png binary
+*.gif binary
+*.mp4 binary

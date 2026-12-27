@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Back2Time</title>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2=".54" y2="1">
+      <stop offset="0" stop-color="#28505F"/>
+      <stop offset=".55" stop-color="#102733"/>
+      <stop offset="1" stop-color="#0B1325"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#437887"/>
+      <stop offset=".65" stop-color="#15374D"/>
+      <stop offset="1" stop-color="#0F2035"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".18" y1=".4" x2=".97" y2=".35">
+      <stop offset="0" stop-color="#A72C2C"/>
+      <stop offset=".58" stop-color="#E45524"/>
+      <stop offset="1" stop-color="#FFB73C"/>
+    </linearGradient>
+    <linearGradient id="coat" x1=".08" y1=".18" x2=".72" y2=".92">
+      <stop offset="0" stop-color="#FFCE78"/>
+      <stop offset=".45" stop-color="#FF8B40"/>
+      <stop offset="1" stop-color="#FE493A"/>
+    </linearGradient>
+    <linearGradient id="record" x1=".18" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#AEFFDC"/>
+      <stop offset=".55" stop-color="#58F2C3"/>
+      <stop offset="1" stop-color="#0CD4C3"/>
+    </linearGradient>
+    <linearGradient id="cream" x1=".25" y1=".85" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE4B8"/>
+      <stop offset=".52" stop-color="#FFF2D9"/>
+      <stop offset="1" stop-color="#FFFDF1"/>
+    </linearGradient>
+  </defs>
+  <path id="tile" fill="url(#case)" stroke="url(#rim)" stroke-width="1.6"
+        d="M64 .8 C92 .8 106 .8 116.6 11.4 C127.2 22 127.2 36 127.2 64
+           C127.2 92 127.2 106 116.6 116.6 C106 127.2 92 127.2 64 127.2
+           C36 127.2 22 127.2 11.4 116.6 C.8 106 .8 92 .8 64
+           C.8 36 .8 22 11.4 11.4 C22 .8 36 .8 64 .8 Z"/>
+  <g id="fox">
+    <path id="tail" fill="url(#fold)"
+          d="M32.75 111.4 V92 H80 Q81.5 92 83 91.9 L98 96 L90 109 L76 114
+             C60 114 49 111.4 32.75 111.4Z"/>
+    <path id="tip" fill="url(#cream)"
+          d="M83 91.9 C95 91 104 85 111 74 Q114 69 114 75 C114 100 99 114 76 114
+             Q82 109 84 104 L77.5 105 Q85 102 89 98Z"/>
+    <path fill="#F27136" d="M31 30 L49 13 Q51 11 51.5 14 L53 29Z"/>
+    <path id="two" fill="url(#coat)"
+          d="M40 25 C50 20 59 17 69 17 C92 17 108 32 108 51 C108 65 100 75 84 84
+             L38 110 A10.5 10.5 0 0 1 27.5 91.8 L74 65.5 C83 60.5 87.5 56 87.5 49.5
+             C87.5 40 79 34 68 34 Q56 34 48 42 L46 46 L16 59 L11.5 56
+             Q10.5 54 12.5 52 L20 44 Q21 36 25 32 Q22 25 22 14 Q22 10.5 25 13
+             Q34 19 40 25Z"/>
+    <path id="cheek" fill="#FFFAEA"
+          d="M11.5 56 Q23 54 31 47 Q39 40 48 42 L52 46 Q44 48 40 52
+             L45 52 Q35 54 18 60 Q15 61 13 59Z"/>
+    <path fill="#DC5637" d="M26 19 L35 26 Q31 27 28 30Z"/>
+    <path fill="#102732" d="M24 43.5 Q30 42.5 35.5 37 Q33 46 24 43.5Z"/>
+  </g>
+  <circle cx="67" cy="51" r="10.75" fill="url(#record)"/>
+</svg>

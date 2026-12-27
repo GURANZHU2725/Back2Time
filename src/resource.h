@@ -1,0 +1,14 @@
+#define IDD_SETTINGS 100
+#define IDC_ENABLE 101
+#define IDC_PICK 102
+#define IDC_REFRESH 103
+#define IDC_EXE 104
+#define IDC_TITLE 105
+#define IDC_CLEAR_EXE 106
+#define IDC_CLEAR_TITLE 107
+#define IDC_FOREGROUND 108
+#define IDC_CHECK 109
+#define IDC_RESULT 110
+#define IDC_AUTOSTOP 111
+#define IDC_SECONDS 112
+#define IDC_NOTE 113
